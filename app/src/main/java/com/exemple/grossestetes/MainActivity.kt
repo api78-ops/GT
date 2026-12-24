@@ -160,7 +160,7 @@ fun GrossesTetes143App(player: ExoPlayer) {
                             IconButton(onClick = {
                                 player.seekTo((player.currentPosition - 15_000).coerceAtLeast(0))
                             }) {
-                                Icon(Icons.Default.Replay15, contentDescription = "-15s")
+                                Icon(Icons.Default.Replay30, contentDescription = "-15s")
                             }
                             IconButton(onClick = {
                                 if (player.isPlaying) {
