@@ -301,8 +301,6 @@ fun GrossesTetes143App(player: ExoPlayer) {
                 }
             }
         }
-    }
-
     if (showSocietairesSheet) {
         ModalBottomSheet(onDismissRequest = { showSocietairesSheet = false }) {
             Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
