@@ -16,7 +16,6 @@ import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Forward30
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Replay15
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -157,12 +156,6 @@ fun GrossesTetes143App(player: ExoPlayer) {
                                     style = MaterialTheme.typography.bodySmall
                                 )
                             }
-                            IconButton(onClick = {
-                                player.seekTo((player.currentPosition - 15_000).coerceAtLeast(0))
-                            }) {
-                                Icon(Icons.Default.Replay30, contentDescription = "-15s")
-                            }
-                            IconButton(onClick = {
                                 if (player.isPlaying) {
                                     player.pause()
                                     isPlaying = false
