@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Forward30
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -156,6 +157,12 @@ fun GrossesTetes143App(player: ExoPlayer) {
                                     style = MaterialTheme.typography.bodySmall
                                 )
                             }
+                            IconButton(onClick = {
+                                player.seekTo((player.currentPosition - 15_000).coerceAtLeast(0))
+                            }) {
+                                Icon(Icons.Default.Replay, contentDescription = "-15s")
+                            }
+                            IconButton(onClick = {
                                 if (player.isPlaying) {
                                     player.pause()
                                     isPlaying = false
@@ -301,6 +308,8 @@ fun GrossesTetes143App(player: ExoPlayer) {
                 }
             }
         }
+    }
+
     if (showSocietairesSheet) {
         ModalBottomSheet(onDismissRequest = { showSocietairesSheet = false }) {
             Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
